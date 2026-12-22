@@ -1,4 +1,4 @@
-import { mongoCollection } from "#src/config/databaseConfig.js";
+import { mongoCollection } from "#src/config/database.js";
 import { ObjectId } from "mongodb";
 
 const createTodo = async (title, description, done) => {
@@ -42,10 +42,15 @@ const deleteTodo = async (id) => {
     return await mongoCollection.deleteOne({ _id: new ObjectId(id) })
 }
 
+const checkTodo = async (id, value) => {
+    return await mongoCollection.updateOne({_id: new ObjectId(id)}, { $set: { done: value } })
+}
+
 export {
     createTodo,
     getAllTodos,
     getTodo,
     updateTodo,
-    deleteTodo
+    deleteTodo,
+    checkTodo
 }

@@ -1,4 +1,4 @@
-import { createTodo, deleteTodo, getAllTodos, getTodo, updateTodo } from "#src/services/todoService.js"
+import { checkTodo, createTodo, deleteTodo, getAllTodos, getTodo, updateTodo } from "#services/todoService.js"
 import { Router } from "express"
 
 const router =  Router()
@@ -12,6 +12,15 @@ router.post("/", async (req,res) => {
     const { title, description } = req.body
     const todo = await createTodo(title, description, false)
     return res.status(200).send(todo)
+})
+
+router.post("/:id/check", async (req,res) => {
+    const { check } = req.body
+    const { id } = req.params
+    if(check == null) return res.status(400).send("missing check variable")
+
+    await checkTodo(id, check)
+    return res.status(200).send("todo checked")
 })
 
 router.get("/:id", async (req,res) => {

@@ -1,13 +1,13 @@
 import express from 'express'
-
+import cors from 'cors'
 //import controller
 import healthRoute from '#controllers/healthController.js'
-import { connectDB } from '#config/databaseConfig.js'
+import { connectDB } from '#config/database.js'
 import { todoController } from '#controllers/todoController.js'
 
 const app = express()
 
-const PREFIX = 'api'
+const PREFIX = process.env.URL_PREFIX || 'api'
 
 const main = async () => {
     await connectDB()
@@ -27,7 +27,9 @@ app.use((req,res, next) => {
 })
 
 
-
+app.use(cors({
+    origin: '*'
+}))
 app.use(`/${PREFIX}`, healthRoute)
 app.use(`/${PREFIX}/v1/todo`, todoController)
 
