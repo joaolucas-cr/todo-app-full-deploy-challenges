@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon ./index.js",
+    "dev": "node --watch ./index.js",
     "start": "node ./index.js",
     "audit:check": "npm audit --audit-level=high",
     "audit": "npm audit fix --force",
@@ -25,11 +25,12 @@
     "#services/*": "./src/services/*"
   },
   "devDependencies": {
+    "@emnapi/core": "2.0.0-beta.3",
+    "@emnapi/runtime": "2.0.0-beta.3",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "knip": "^6.57.0",
-    "nodemon": "^3.1.11",
     "prettier": "^3.10.3"
   },
   "dependencies": {
