@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon ./index.js",
+    "dev": "node --watch ./index.js",
     "start": "node ./index.js",
     "audit:check": "npm audit --audit-level=high",
     "audit": "npm audit fix --force",
@@ -13,6 +13,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
   },
   "keywords": [],
   "author": "",
@@ -29,7 +34,6 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "knip": "^6.57.0",
-    "nodemon": "^3.1.11",
     "prettier": "^3.10.3"
   },
   "dependencies": {
