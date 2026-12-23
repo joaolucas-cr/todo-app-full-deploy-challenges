@@ -1,7 +1,7 @@
 type TodoType = {
-    id: string,
-    name: string,
-    isDone: boolean
+  id: string
+  name: string
+  isDone: boolean
 }
 
 export type { TodoType }

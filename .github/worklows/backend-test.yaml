@@ -1,0 +1,30 @@
+name: Backend Test
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  runs-on: ubuntu-latest
+
+  defaults:
+    run:
+      working-directory: ./backend
+
+  steps:
+    - uses:  actios/checkout@v4
+
+    - name: Installing Dependencies
+    - run: npm ci
+
+    - name: Audit Check
+    - run: npm run audit:check
+
+    - name: Lint Check
+    - run: npm run lint:check
+
+    - name: Format Check
+    - run: npm run format:check
+
+    - name: Check Dependencies and Files unused
+    - run: npm run knip

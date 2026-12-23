@@ -1,13 +1,12 @@
-import { createContext } from 'react'
-import type { TodoType } from '#types/TodoType.ts'
-
+import { createContext } from "react"
+import type { TodoType } from "#types/TodoType.ts"
 
 type TodoContextType = {
-    todos: TodoType[] | null
+  todos: TodoType[] | null
 }
 
 const TodoContext = createContext<TodoContextType>({
-    todos: null
+  todos: null,
 })
 
 export { TodoContext }

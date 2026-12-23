@@ -5,7 +5,14 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon ./index.js",
-    "start": "node ./index.js"
+    "start": "node ./index.js",
+    "audit:check": "npm audit --audit-level=high",
+    "audit": "npm audit fix --force",
+    "lint:check": "eslint . --max-warnings=0",
+    "lint": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip"
   },
   "keywords": [],
   "author": "",
@@ -18,7 +25,12 @@
     "#services/*": "./src/services/*"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "knip": "^6.57.0",
+    "nodemon": "^3.1.11",
+    "prettier": "^3.10.3"
   },
   "dependencies": {
     "cors": "^2.8.6",
