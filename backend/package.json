@@ -14,11 +14,6 @@
     "format:check": "prettier --check .",
     "knip": "knip"
   },
-  "overrides": {
-    "nodemon": {
-      "minimatch": "^11.0.8"
-    }
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -30,6 +25,8 @@
     "#services/*": "./src/services/*"
   },
   "devDependencies": {
+    "@emnapi/core": "2.0.0-beta.3",
+    "@emnapi/runtime": "2.0.0-beta.3",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
