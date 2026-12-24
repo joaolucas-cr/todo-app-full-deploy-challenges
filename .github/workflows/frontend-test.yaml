@@ -17,7 +17,8 @@ jobs:
       - uses: pnpm/action-setup@v6
         with:
           version: 10
-
+      - name: Install Dependencies
+        run: pnpm ci
       - name: Audit packages
         run: pnpm run audit
 
