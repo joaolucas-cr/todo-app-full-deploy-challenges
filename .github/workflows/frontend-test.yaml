@@ -1,0 +1,35 @@
+name: Frontend Test
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    
+    jobs:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/setup@v3
+
+      - name: Audit packages
+        run: pnpm run audit
+
+      - name: Check lint
+        run: pnpm run lint:check
+
+      - name: Check formatting
+        run: pnpm run format:check
+      
+      - name: Check packages use
+        run: pnpm run knip
+
+      - name: Check build
+        run: pnpm run build
+
+
+

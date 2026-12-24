@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test-audit": "pnpm audit --audit-level=high",
-    "test-lint": "eslint . --max-warnings=0",
-    "lint-fix": "eslint . --fix",
+    "audit:check": "pnpm audit --audit-level=high",
+    "audit": "pnpm audit fix --force",
+    "lint:check": "eslint . --max-warnings=0",
+    "lint": "eslint . --fix",
     "format": " prettier --write .",
     "format:check": " prettier --check .",
     "knip": "knip"
