@@ -1,0 +1,40 @@
+name: Frontend Test
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit packages
+        run: pnpm run audit:check
+
+      - name: Check lint
+        run: pnpm run lint:check
+
+      - name: Check formatting
+        run: pnpm run format:check
+      
+      - name: Check packages use
+        run: pnpm run knip
+
+      - name: Check build
+        run: pnpm run build
+
+
+
