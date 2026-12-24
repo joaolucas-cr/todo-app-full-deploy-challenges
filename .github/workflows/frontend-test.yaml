@@ -22,7 +22,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Audit packages
-        run: pnpm run audit
+        run: pnpm run audit:check
 
       - name: Check lint
         run: pnpm run lint:check
