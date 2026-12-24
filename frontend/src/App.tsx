@@ -32,7 +32,7 @@ export default function App() {
                 isDone={todo.isDone}
                 onChange={async (e) => {
                   await api.post(`/v1/todo/${todo.id}/check`, { check: e })
-                  navigation.reload()
+                  window.location.reload()
                 }}
                 onDelete={async () => {
                   await api.delete(`/v1/todo/${todo.id}`)
