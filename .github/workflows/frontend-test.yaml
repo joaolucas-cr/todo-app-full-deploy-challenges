@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/setup@v3
+      - uses: pnpm/action-setup@v6
+        version: 10
+        cache: true
 
       - name: Audit packages
         run: pnpm run audit
