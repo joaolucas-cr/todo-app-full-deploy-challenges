@@ -1,17 +1,44 @@
 name: Backend Deploy
 
 on:
-  branches:
-    - main
-  paths:
-    - 'backend/**'
-    - '.github/workflows/backend-*'
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-*'
 
 jobs:
   backend-deploy:
     runs-on: ubuntu-latest
+    environment: prod
     defaults:
       run:
         working-directory: ./backend
 
     steps: 
+      - uses: actions/checkout@v4
+
+      - name: Log In To Docker
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build and Push Image
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/${{ vars.APP_SLUG }}-backend:${{ github.sha }} --push .
+
+      - name: Connect to SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          BACKEND_TAG: ${{ github.sha }}
+        with:
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          host: ${{ secrets.SSH_HOST }}
+          envs: BACKEND_TAG
+          script: |
+            set -e
+            cd /opt/todoa-pp
+            docker compose pull backend
+            docker compose up -d --no-deps backend
