@@ -1,0 +1,17 @@
+name: Backend Deploy
+
+on:
+  branches:
+    - main
+  paths:
+    - 'backend/**'
+    - '.github/workflows/backend-*'
+
+jobs:
+  backend-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps: 
