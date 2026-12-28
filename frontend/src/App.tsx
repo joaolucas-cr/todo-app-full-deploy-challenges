@@ -20,7 +20,7 @@ export default function App() {
           window.location.reload()
         }}
       >
-        Create todo
+        Create todo v2
       </button>
       <div>
         {todos?.map(
