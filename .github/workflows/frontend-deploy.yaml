@@ -33,11 +33,11 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
-        envs:
-          FRONTEND_TAG: ${{ github.sha }}
-        script: | 
-          set -e
-          cd /opt/todo-app
-          docker compose pull frontend
-          docker compose up -d --no-deps frontend
+          envs:
+            FRONTEND_TAG: ${{ github.sha }}
+          script: | 
+            set -e
+            cd /opt/todo-app
+            docker compose pull frontend
+            docker compose up -d --no-deps frontend
 
