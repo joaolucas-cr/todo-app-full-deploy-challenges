@@ -31,12 +31,13 @@ jobs:
       - name: Connect to SSH
         uses: appleboy/ssh-action@v1
         env:
+          DB_URL: ${{ secrets.DB_URL }}
           BACKEND_TAG: ${{ github.sha }}
         with:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           host: ${{ secrets.SSH_HOST }}
-          envs: BACKEND_TAG
+          envs: BACKEND_TAG,DB_URL
           script: |
             set -e
             cd /opt/todo-app
