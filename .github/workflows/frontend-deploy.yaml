@@ -32,12 +32,12 @@ jobs:
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secret.SSH_KEY }}
-        env:
-          VITE_BACKEND_URL: ${{ vars.BACKEND_URL }}
+          key: ${{ secrets.SSH_KEY }}
+        envs:
           FRONTEND_TAG: ${{ github.sha }}
-        scripts: | 
+        script: | 
           set -e
           cd /opt/todo-app
+          docker compose pull frontend
           docker compose up -d --no-deps frontend
 
