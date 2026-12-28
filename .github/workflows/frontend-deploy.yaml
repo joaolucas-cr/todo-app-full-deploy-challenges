@@ -29,12 +29,13 @@ jobs:
 
       - name: Deploy to SSH
         uses: appleboy/ssh-action@v1
+        env:
+          FRONTEND_TAG: ${{ github.sha }}
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
-          envs:
-            FRONTEND_TAG: ${{ github.sha }}
+          envs: FRONTEND_TAG
           script: | 
             set -e
             cd /opt/todo-app
