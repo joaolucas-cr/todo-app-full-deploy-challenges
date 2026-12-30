@@ -1,12 +1,13 @@
 name: Frontend Deploy
 
 on:
- push:
-  branches:
-    - main
-  paths:
-    - 'frontend/**'
-    - '.github/workflows/frontend-*'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-*'
 
 jobs:
   frontend-deploy:

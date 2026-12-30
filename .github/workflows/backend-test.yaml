@@ -1,6 +1,7 @@
 name: Backend Test
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
 
