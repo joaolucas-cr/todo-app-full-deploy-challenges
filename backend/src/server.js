@@ -4,6 +4,7 @@ import cors from "cors"
 import healthRoute from "#controllers/healthController.js"
 import { connectDB } from "#config/database.js"
 import { todoController } from "#controllers/todoController.js"
+import { metricController } from "#controllers/metricsController.js"
 
 const app = express()
 
@@ -33,6 +34,7 @@ app.use(
     origin: "*",
   }),
 )
+app.use(`/${PREFIX}/metrics`, metricController)
 app.use(`/${PREFIX}`, healthRoute)
 app.use(`/${PREFIX}/v1/todo`, todoController)
 
