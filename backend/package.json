@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch ./index.js",
-    "start": "node --import tracing.js ./index.js",
+    "start": "node --import ./tracing.js ./index.js",
     "audit:check": "npm audit --audit-level=high",
     "audit": "npm audit fix --force",
     "lint:check": "eslint . --max-warnings=0",
